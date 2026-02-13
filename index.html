@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="favicon.ico" type="😍">
+    <title>💕 Happy Valentines 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Palatino', serif;
+            background: linear-gradient(135deg, #fff5f7 0%, #ffe8ec 100%);
+            color: #5a4a4a;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ================================================
+            1. VALENTINE QUESTION SCREEN (First Screen)
+        ================================================ */
+        #question-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffc4d6 0%, #ffb3c6 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            padding: 20px;
+        }
+
+        #question-screen.hidden {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+        }
+
+        .question-text {
+            font-size: 32px;
+            font-weight: 300;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 60px;
+            text-shadow: 0 2px 20px rgba(255, 105, 180, 0.3);
+            letter-spacing: 1px;
+            line-height: 1.4;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            width: 100%;
+            max-width: 400px;
+            position: relative;
+            height: 120px;
+        }
+
+        .valentine-btn {
+            flex: 1;
+            height: 70px;
+            border: none;
+            border-radius: 35px;
+            font-size: 24px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            letter-spacing: 0.5px;
+        }
+
+        #yes-btn {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff4d7d 100%);
+            color: white;
+            position: relative;
+        }
+
+        #yes-btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        #no-btn {
+            background: linear-gradient(135deg, #fff 0%, #ffe8ec 100%);
+            color: #ff6b9d;
+            position: absolute;
+            right: 0;
+            transition: all 0.2s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        #no-btn:hover {
+            transform: scale(1.05);
+        }
+
+        /* ================================================
+            2. MAIN CONTENT AREA
+        ================================================ */
+        #main-content {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 1s ease, transform 1s ease;
+            padding-top: 50px;
+        }
+
+        #main-content.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ================================================
+            3. GROWING FLOWER SECTION
+        ================================================ */
+        .flower-section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+        }
+
+        .flower-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin-bottom: 40px;
+        }
+
+        .flower {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform: scale(0.3);
+            transition: transform 1.5s ease-out;
+        }
+
+        .flower.bloomed {
+            transform: scale(1.8);
+        }
+
+        /* Flower petals */
+        .petal {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #ffb3c6 0%, #ff8fab 100%);
+            border-radius: 50% 50% 0 50%;
+            opacity: 0;
+            transition: opacity 1s ease, transform 1s ease;
+        }
+
+        .flower.bloomed .petal {
+            opacity: 1;
+        }
+
+        .petal:nth-child(1) {
+            top: 0;
+            left: 60px;
+            transform: rotate(0deg);
+            animation: glow 3s ease-in-out infinite;
+        }
+
+        .petal:nth-child(2) {
+            top: 30px;
+            left: 110px;
+            transform: rotate(72deg);
+            animation: glow 3s ease-in-out 0.6s infinite;
+        }
+
+        .petal:nth-child(3) {
+            top: 90px;
+            left: 90px;
+            transform: rotate(144deg);
+            animation: glow 3s ease-in-out 1.2s infinite;
+        }
+
+        .petal:nth-child(4) {
+            top: 90px;
+            left: 30px;
+            transform: rotate(216deg);
+            animation: glow 3s ease-in-out 1.8s infinite;
+        }
+
+        .petal:nth-child(5) {
+            top: 30px;
+            left: 10px;
+            transform: rotate(358deg);
+            animation: glow 3s ease-in-out 2.4s infinite;
+        }
+
+        /* Flower center */
+        .flower-center {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffed4e 100%);
+            border-radius: 50%;
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px rgba(255, 105, 180, 0.4));
+            }
+            50% {
+                filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+        }
+
+        .flower-message {
+            font-size: 25px;
+            color: #ff6b9d;
+            text-align: center;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+            line-height: 1.6;
+            max-width: 300px;
+        }
+
+
+        .scroll-down {
+            position: absolute;
+            margin-top: 150%;
+            font-size: 28px;
+            color: #ff6b9d;
+            animation: bounce 1.5s infinite;
+            text-align:  center;
+            align-content: center;
+        }
+
+        .scroll-text {
+            margin-top: 5px;
+            font-size: 16px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .scroll-down span {
+            display: inline-block;
+
+        }
+
+        /* Bounce animation */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(10px);
+            }
+            60% {
+                transform: translateY(5px);
+            }
+        }
+
+
+        /* ================================================
+            4. PHOTOS SECTION
+        ================================================ */
+        .photos-section {
+            padding: 60px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            opacity: 0;
+            transform: scale(0.8) rotate(-2deg);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            max-width: 300px;
+            width: 100%;
+        }
+
+        .photo-card.visible {
+            opacity: 1;
+            transform: scale(1) rotate(-2deg);
+        }
+
+        .photo-card:nth-child(2) { transform: rotate(1deg); }
+        .photo-card.visible:nth-child(2) { transform: scale(1) rotate(1deg); }
+
+        .photo-card:nth-child(3) { transform: rotate(-3deg); }
+        .photo-card.visible:nth-child(3) { transform: scale(1) rotate(-3deg); }
+
+        .photo-placeholder {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #ffe8ec 0%, #ffd4dc 100%);
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            color: #ff6b9d;
+            font-style: italic;
+            overflow: hidden;
+        }
+
+        .photo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .photo-caption {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 14px;
+            color: #8a7a7a;
+            font-style: italic;
+        }
+
+        .photo-placeholder {
+            width: 100%;
+            aspect-ratio: 4/3;
+            background: linear-gradient(135deg, #ffe8ec 0%, #ffd4dc 100%);
+            border-radius: 4px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 18px;
+            color: #ff6b9d;
+            font-style: italic;
+        }
+
+        .photo-caption {
+            margin-top: 12px;
+            text-align: center;
+            font-size: 14px;
+            color: #8a7a7a;
+            font-style: italic;
+        }
+
+        /* ================================================
+            5. HIDDEN MESSAGES SECTION
+        ================================================ */
+        .messages-section {
+            padding: 80px 20px;
+            background: linear-gradient(135deg, #fff 0%, #fff5f7 100%);
+        }
+
+        .messages-container {
+            max-width: 400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .message-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(255, 107, 157, 0.15);
+        }
+
+        .message-btn {
+            width: 100%;
+            padding: 24px;
+            background: linear-gradient(135deg, #ffb3c6 0%, #ff8fab 100%);
+            border: none;
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            font-family: 'Georgia', serif;
+        }
+
+        .message-btn:active {
+            transform: scale(0.98);
+        }
+
+        .message-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease;
+            background: white;
+            padding: 0 24px;
+        }
+
+        .message-content.revealed {
+            max-height: 500px;
+            padding: 24px;
+        }
+
+        .message-text {
+            font-size: 18px;
+            line-height: 1.7;
+            color: #5a4a4a;
+            font-style: italic;
+        }
+
+
+        .coupon-section {
+            padding: 60px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+
+        /* ================================================
+            5. COUPONS SECTION
+        ================================================ */
+        .coupon-card {
+            background: #fff0f5;
+            border: 2px dashed #ff6b9d;
+            padding: 20px;
+            border-radius: 12px;
+            max-width: 300px;
+            text-align: center;
+            box-shadow: 0 8px 30px rgba(255, 105, 180, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .coupon-card img {
+            width: 100%;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .coupon-card img:hover {
+            transform: scale(1.05);
+        }
+
+        .coupon-text {
+            margin-top: 12px;
+            font-size: 16px;
+            color: #ff6b9d;
+            font-weight: 500;
+        }
+
+        /* ================================================
+            6. MUSIC PLAYER
+        ================================================ */
+        .music-player {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff4d7d 100%);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+            z-index: 100;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: scale(0);
+        }
+
+        .music-player.visible {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .music-player:active {
+            transform: scale(0.95);
+        }
+
+        .music-icon {
+            font-size: 32px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .music-player.playing .music-icon {
+            animation: pulse-music 1s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes pulse-music {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        /* ================================================
+            7. FINAL SURPRISE SCREEN
+        ================================================ */
+        .final-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #d4556f 0%, #c93d5a 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .heart-bg {
+            position: absolute;
+            font-size: 300px;
+            opacity: 0.1;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: heartbeat 3s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+        }
+
+        .final-message {
+            position: relative;
+            z-index: 1;
+            color: white;
+            text-align: center;
+            font-size: 36px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            line-height: 1.6;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typing 3s steps(30) 0.5s forwards, blink 0.75s step-end infinite;
+            border-right: 3px solid white;
+            max-width: 0;
+        }
+
+        @keyframes typing {
+            from {
+                max-width: 0;
+            }
+            to {
+                max-width: 100%;
+            }
+        }
+
+        @keyframes blink {
+            50% {
+                border-color: transparent;
+            }
+        }
+
+        .floating-hearts {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 5;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -30px;
+            font-size: 18px;
+            animation: floatUp linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes floatUp {
+            from {
+                transform: translateY(0) scale(1);
+                opacity: 0.9;
+            }
+            to {
+                transform: translateY(-110vh) scale(1.4);
+                opacity: 0;
+            }
+        }
+
+
+        .modal {
+            display: none; /* Hidden by default */
+            position: fixed;
+            z-index: 999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            max-width: 300px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            
+            /* Animation defaults */
+            transform: scale(0.5);
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 22px;
+            cursor: pointer;
+            color: #ff6b9d;
+        }
+
+        #photo-message {
+            font-size: 16px;
+            color: #ff6b9d;
+            line-height: 1.5;
+        }
+
+
+
+        /* ================================================
+            RESPONSIVE ADJUSTMENTS
+        ================================================ */
+        @media (max-width: 380px) {
+            .question-text {
+                font-size: 28px;
+            }
+
+            .valentine-btn {
+                font-size: 20px;
+                height: 60px;
+            }
+
+            .final-message {
+                font-size: 30px;
+            }
+        }
+
+        @media (min-height: 800px) {
+            .flower-section {
+                min-height: 80vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="no-sound" src="/sounds/vine-boom.mp3" preload="auto"></audio>
+    <!-- ================================================
+            SECTION 1: VALENTINE QUESTION SCREEN
+    ================================================ -->
+    <div id="question-screen">
+        <div class="question-text">
+            💕Happy<br>Valentine💕
+        </div>
+        <div class="button-container">
+            <button id="yes-btn" class="valentine-btn">YOU LOVE ME? 🥰</button>
+            <button id="no-btn" class="valentine-btn">NO 🙄</button>
+        </div>
+    </div>
+
+    <!-- ================================================
+            MAIN CONTENT (Hidden until YES is clicked)
+    ================================================ -->
+    <div id="main-content">
+
+        <!-- ================================================
+            SECTION 2: GROWING FLOWER
+        ================================================ -->
+        <div class="flower-section">
+            <div class="flower-container">
+                <div class="flower" id="flower">
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="petal"></div>
+                    <div class="flower-center"></div>
+                </div>
+            </div>
+            <div class="flower-message">
+                Our love grows with<br>every memory 🌸
+            </div>
+
+            <!-- Scroll Down Indicator -->
+            <div class="scroll-down">
+                <span>&#x25BC;</span> <!-- Down arrow -->
+                <div class="scroll-text">Scroll down</div>
+            </div>
+        </div>
+
+        <!-- ================================================
+                SECTION 3: PHOTOS REVEALED
+        ================================================ -->
+        <div class="photos-section">
+            <div class="photo-card" data-photo="1">
+                <div class="photo-placeholder"><img src="/images/photo_1.jfif" alt=""></div>
+                <div class="photo-caption">The very first moment we met 💖</div>
+            </div>
+            <div class="photo-card" data-photo="2">
+                <div class="photo-placeholder"><img src="/images/photo_2.jfif" alt=""></div>
+                <div class="photo-caption">The moment I knew you were something special 🌟</div>
+            </div>
+            <div class="photo-card" data-photo="3">
+                <div class="photo-placeholder"><img src="/images/photo_3.jfif" alt=""></div>
+                <div class="photo-caption">The way you changed my world without even trying 🤍</div>
+            </div>
+            <div class="photo-card" data-photo="4">
+                <div class="photo-placeholder"><img src="/images/photo_4.jfif" alt=""></div>
+                <div class="photo-caption">Memories written in the simplest moments 🌍</div>
+            </div>
+            <div class="photo-card" data-photo="5">
+                <div class="photo-placeholder"><img src="/images/photo_5.jfif" alt=""></div>
+                <div class="photo-caption">The quiet happiness we share ✨</div>
+            </div>
+            <div class="photo-card" data-photo="6">
+                <div class="photo-placeholder"><img src="/images/photo_6.jfif" alt=""></div>
+                <div class="photo-caption">A story still unfolding, page by page 📖</div>
+            </div>
+            <div class="photo-card" data-photo="7">
+                <div class="photo-placeholder"><img src="/images/photo_7.jpeg" alt=""></div>
+                <div class="photo-caption">Every chapter feels better with you beside me 🤍</div>
+            </div>
+            <div class="photo-card" data-photo="8">
+                <div class="photo-placeholder"><img src="/images/photo_8.jpeg" alt=""></div>
+                <div class="photo-caption">Moments I’ll always choose again 💫</div>
+            </div>
+            <div class="photo-card" data-photo="9">
+                <div class="photo-placeholder"><img src="/images/photo_10.jpeg" alt=""></div>
+                <div class="photo-caption">To our forever — the best story I’ve ever known 💞</div>
+            </div>
+        </div>
+
+
+        <!-- ================================================
+                SECTION 4: HIDDEN MESSAGES
+        ================================================ -->
+        <div class="messages-section">
+            <div class="messages-container">
+                <div class="message-card">
+                    <button class="message-btn" onclick="toggleMessage(0)">
+                        Open this 💌
+                    </button>
+                    <div class="message-content" id="message-0">
+                        <p class="message-text">
+                            If love were a book, you’d be my favorite chapter. 
+                            And this Valentine’s Day, I’m grateful I get to keep reading our story.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="message-card">
+                    <button class="message-btn" onclick="toggleMessage(1)">
+                        Another secret 🌸
+                    </button>
+                    <div class="message-content" id="message-1">
+                        <p class="message-text">
+                            The way you think, the way you see everything — 
+                            it feels like reading the most beautiful story. 
+                            And this Valentine’s Day, I’m lucky I get to love you.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="message-card">
+                    <button class="message-btn" onclick="toggleMessage(2)">
+                        One last thing ✨
+                    </button>
+                    <div class="message-content" id="message-2">
+                        <p class="message-text">
+                            Thank you for being you, for choosing me every day. 
+                            This Valentine’s Day, I’m grateful that in all the stories in the world, 
+                            we found ours.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================================================
+        SECTION 5: COUPON REDEEM
+        ================================================ -->
+        <div class="coupon-section">
+            <div class="coupon-card">
+                <img src="/images/coupon_ticket.png" alt="Valentine Coupon">
+                <div class="coupon-text">
+                    Save this image and redeem it ❤️
+                </div>
+            </div>
+        </div>
+
+        <!--================================================
+                SECTION 5: MUSIC PLAYER
+        ================================================ -->
+        <div class="music-player" id="music-player" onclick="toggleMusic()">
+            <div class="music-icon">🎵</div>
+        </div>
+
+        <audio id="bg-music" loop>
+            <source src="/sounds/her_song.mp3" type="audio/mpeg">
+        </audio>
+
+
+        <!-- ================================================
+                SECTION 6: FINAL SURPRISE
+        ================================================ -->
+        <div class="final-section">
+            <div class="heart-bg">💕</div>
+            <div class="final-message">
+                <div class="typewriter" id="typewriter">
+                    I love you,<br>always.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Photo Message Modal -->
+    <div id="photo-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <p id="photo-message"></p>
+        </div>
+    </div>
+
+
+    <!-- Floating Hearts -->
+    <div class="floating-hearts"></div>
+
+    <script>
+        // ================================================
+        // SECTION 1: VALENTINE QUESTION LOGIC
+        // ================================================
+        const questionScreen = document.getElementById('question-screen');
+        const mainContent = document.getElementById('main-content');
+        const yesBtn = document.getElementById('yes-btn');
+        const noBtn = document.getElementById('no-btn');
+        const musicPlayer = document.getElementById('music-player');
+        const noSound = document.getElementById('no-sound');
+
+        // YES button - reveals main content
+        yesBtn.addEventListener('click', () => {
+            questionScreen.classList.add('hidden');
+            setTimeout(() => {
+                mainContent.classList.add('visible');
+                musicPlayer.classList.add('visible');
+
+                // Spawn hearts infinitely
+                setInterval(createHeart, 600);
+
+                // 🎵 Auto-play music after YES (mobile-safe)
+                if (!isPlaying) {
+                    toggleMusic();
+                }
+            }, 300);
+        });
+
+        // NO button - playful evasion
+        noBtn.addEventListener('click', moveNoButton);
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', moveNoButton);
+
+        function moveNoButton(e) {
+            e.preventDefault();
+
+            // Play sound
+            noSound.currentTime = 0;
+            noSound.play();
+
+            const container = document.querySelector('.button-container');
+            const containerRect = container.getBoundingClientRect();
+            
+            // Random position within safe bounds
+            const maxX = containerRect.width - noBtn.offsetWidth - 50;
+            const maxY = 360;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // ================================================ 
+        // SECTION 2 & 3: SCROLL-TRIGGERED ANIMATIONS 
+        // ================================================
+
+        const flower = document.getElementById('flower');
+        const photoCards = document.querySelectorAll('.photo-card');
+
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            const windowHeight = window.innerHeight;
+
+            // Flower grows
+            if (scrolled > 50) {
+                flower.classList.add('bloomed');
+            } else {
+                flower.classList.remove('bloomed');
+            }
+
+            // Photos appear progressively every time they enter view
+            photoCards.forEach((card, index) => {
+                const cardTop = card.getBoundingClientRect().top;
+
+                if (cardTop < windowHeight * 0.8) {
+                    // Optional: random rotation for fun
+                    const rotation = Math.floor(Math.random() * 13) - 5; // -5 to +5 deg
+                    card.style.transition = 'transform 0.6s ease, opacity 0.6s ease';
+                    card.style.transform = `scale(1) rotate(${rotation}deg)`;
+                    card.style.opacity = 1;
+                } else {
+                    // Reset when scrolled out of view
+                    card.style.transform = 'scale(0.8) rotate(0deg)';
+                    card.style.opacity = 0;
+                }
+            });
+        });
+
+
+
+        // ================================================
+        // SECTION 4: HIDDEN MESSAGES
+        // ================================================
+        function toggleMessage(index) {
+            const message = document.getElementById(`message-${index}`);
+            message.classList.toggle('revealed');
+        }
+
+        // ================================================
+        // SECTION 5: MUSIC PLAYER
+        // ================================================
+        let isPlaying = false;
+        const music = document.getElementById('bg-music');
+
+        function toggleMusic() {
+            const player = document.getElementById('music-player');
+            isPlaying = !isPlaying;
+
+            if (isPlaying) {
+                music.play();
+                player.classList.add('playing');
+                console.log('Playing: our_song.mp3');
+            } else {
+                music.pause();
+                player.classList.remove('playing');
+                console.log('Paused: our_song.mp3');
+            }
+        }
+
+        // ================================================
+        // FLOATING HEARTS EFFECT
+        // ================================================
+        const heartsContainer = document.querySelector('.floating-hearts');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+
+            const hearts = ['💖', '💕', '💗', '💘'];
+            heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = 4 + Math.random() * 3 + 's';
+            heart.style.fontSize = 14 + Math.random() * 16 + 'px';
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 7000);
+        }
+
+
+        // Messages corresponding to each photo
+        const modal = document.getElementById('photo-modal');
+        const modalMessage = document.getElementById('photo-message');
+        const closeBtn = document.querySelector('.close-btn');
+
+        const photoMessages = [
+            "Kabado bente kasi diko alam sasabihin ko sayo dito HAHAHAHA 😄",
+            "Cute Mo Dito 💞",
+            "Thankyou sa Gift Mwehehe 🥰",
+            "Cute natin dito love 😚",
+            "First time sa photobooth Mwehhehe 🤭",
+            "Nagtampo tlaga kasi dinabigay gusto 😝",
+            "Ganda yarn? 😚",
+            "Kahit malamig basta busog HAHAHA🤣",
+            "Paid na utang ko dyan ahh 😆"
+        ];
+
+        // Show modal with animation
+        photoCards.forEach((card, index) => {
+            card.addEventListener('click', () => {
+                modalMessage.textContent = photoMessages[index];
+                modal.style.display = 'flex';
+
+                // Trigger animation
+                setTimeout(() => {
+                    modal.classList.add('show');
+                }, 10); // slight delay to allow CSS transition
+            });
+        });
+
+        // Close modal with reverse animation
+        function closeModal() {
+            modal.classList.remove('show');
+            // Wait for animation to finish before hiding
+            setTimeout(() => {
+                modal.style.display = 'none';
+            }, 400);
+        }
+
+        closeBtn.addEventListener('click', closeModal);
+        window.addEventListener('click', (e) => {
+            if (e.target == modal) closeModal();
+        });
+
+
+    </script>
+
+</body>
+</html>
